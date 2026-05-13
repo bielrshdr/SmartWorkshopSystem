@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão, Visão e Valores - Smart Workshop System</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #0f172a, #111827, #1f2937);
+        color:white;
+        /* ❌ removido overflow:hidden para liberar scroll */
+    }
+
+    /* FUNDO ANIMADO */
+    canvas{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+    }
+
+    header{
+        background: rgba(15,23,42,0.95);
+        text-align:center;
+        padding:40px 20px;
+        border-bottom:2px solid #00bfff;
+        box-shadow:0 0 20px rgba(0,191,255,0.3);
+        position:relative;
+        z-index:2;
+    }
+
+    header h1{
+        font-size:46px;
+        margin-bottom:10px;
+        color:white;
+        text-shadow:0 0 10px rgba(0,191,255,0.5);
+    }
+
+    header p{
+        color:#9bdcff;
+        font-size:20px;
+    }
+
+    section{
+        max-width:1000px;
+        margin:35px auto;
+        background: rgba(17,24,39,0.95);
+        border-radius:18px;
+        padding:35px;
+        border-left:6px solid #00bfff;
+        box-shadow:
+            0 0 20px rgba(0,191,255,0.2),
+            0 0 40px rgba(0,0,0,0.4);
+        position:relative;
+        z-index:2;
+    }
+
+    h2{
+        color:#00bfff;
+        margin-bottom:20px;
+        font-size:34px;
+        text-shadow:0 0 10px rgba(0,191,255,0.3);
+    }
+
+    p{
+        color:#d1d5db;
+        line-height:2;
+        text-align:justify;
+        font-size:18px;
+        margin-bottom:20px;
+    }
+
+    .botao{
+        display:inline-block;
+        margin-top:20px;
+        padding:14px 24px;
+        background: linear-gradient(135deg, #00bfff, #2563eb);
+        color:white;
+        text-decoration:none;
+        border-radius:10px;
+        transition:0.3s;
+        font-weight:bold;
+        box-shadow:0 0 15px rgba(0,191,255,0.4);
+    }
+
+    .botao:hover{
+        transform:translateY(-4px) scale(1.05);
+        box-shadow:0 0 25px rgba(0,191,255,0.7);
+    }
+
+    footer{
+        text-align:center;
+        background:#0f172a;
+        color:#9ca3af;
+        padding:20px;
+        margin-top:40px;
+        border-top:2px solid #00bfff;
+        position:relative;
+        z-index:2;
+    }
+
+    @media(max-width:768px){
+
+        header h1{
+            font-size:34px;
+        }
+
+        h2{
+            font-size:28px;
+        }
+
+        section{
+            margin:20px;
+            padding:25px;
+        }
+
+        p{
+            font-size:16px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- FUNDO ANIMADO -->
+<canvas id="bg"></canvas>
+
+<header>
+    <h1>Smart Workshop System</h1>
+    <p>Missão, Visão e Valores</p>
+</header>
+
+<section>
+
+    <h2>Missão</h2>
+
+    <p>
+        A missão da Smart Workshop System é desenvolver soluções inteligentes e acessíveis
+        que transformem ambientes de trabalho técnico, tornando-os mais eficientes,
+        organizados e seguros. A empresa busca integrar tecnologia, ergonomia e praticidade
+        em seus produtos, atendendo às necessidades reais de profissionais e estudantes,
+        reduzindo esforços desnecessários e promovendo melhores condições de trabalho no dia a dia.
+    </p>
+
+</section>
+
+<section>
+
+    <h2>Visão</h2>
+
+    <p>
+        A visão da Smart Workshop System é tornar-se referência em inovação tecnológica
+        para ambientes de trabalho técnico, sendo reconhecida pelo desenvolvimento de
+        soluções inteligentes que elevam os padrões de produtividade, organização e segurança.
+        A empresa busca expandir sua atuação, levando seus produtos para diferentes setores
+        e contribuindo para a modernização de oficinas, laboratórios e espaços de criação
+        em todo o país e, futuramente, no mercado internacional.
+    </p>
+
+</section>
+
+<section>
+
+    <h2>Valores</h2>
+
+    <p>
+        A Smart Workshop System valoriza a inovação com propósito, criando soluções
+        que resolvem problemas reais do dia a dia e tornam o trabalho mais eficiente.
+        A empresa acredita que a tecnologia deve potencializar o talento humano,
+        reduzindo esforços desnecessários e aumentando a produtividade sem abrir mão da segurança.
+    </p>
+
+    <p>
+        Por isso, todos os produtos são desenvolvidos com foco na proteção do usuário,
+        no conforto e na ergonomia, garantindo bem-estar durante o uso. Além disso,
+        a inteligência aplicada está no centro de cada solução, permitindo que os sistemas
+        se adaptem às necessidades do profissional e favoreçam a concentração e o desempenho.
+    </p>
+
+    <p>
+        A empresa também busca evoluir constantemente, acompanhando as mudanças do mercado
+        e tornando a tecnologia cada vez mais acessível, para que mais pessoas possam trabalhar
+        de forma inteligente, segura e eficiente.
+    </p>
+
+    <a href="index.html" class="botao">
+        Voltar para Página Inicial
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 Smart Workshop System - Todos os direitos reservados</p>
+</footer>
+
+<script>
+/* ANIMAÇÃO DE LUZES */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2 + 1,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let p of particles){
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "rgba(0,191,255,0.7)";
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "#00bfff";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

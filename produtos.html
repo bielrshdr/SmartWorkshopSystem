@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principais Produtos - Smart Workshop System</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #0f172a, #111827, #1f2937);
+        color:white;
+        /* ❌ removido overflow:hidden (isso bloqueava o scroll) */
+    }
+
+    /* FUNDO ANIMADO */
+    canvas{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+    }
+
+    header {
+        background: rgba(15,23,42,0.95);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        border-bottom:2px solid #00bfff;
+        position:relative;
+        z-index:2;
+    }
+
+    header p {
+        color: #9bdcff;
+    }
+
+    section {
+        margin: 20px;
+        background: rgba(17,24,39,0.95);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        border-left: 6px solid #00bfff;
+        overflow: hidden;
+        max-width:1100px;
+        margin:40px auto;
+        position:relative;
+        z-index:2;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .text {
+        flex: 1;
+        padding: 30px;
+    }
+
+    .image {
+        flex: 1;
+        text-align: center;
+        background: rgba(15,23,42,0.6);
+        padding:20px;
+    }
+
+    .image img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+        margin: 20px;
+        transition: transform 0.3s;
+        cursor:pointer;
+        border:2px solid #00bfff;
+        box-shadow:0 0 15px rgba(0,191,255,0.3);
+    }
+
+    .image img:hover {
+        transform: scale(1.05);
+    }
+
+    h2 {
+        color: #00bfff;
+        margin-bottom: 15px;
+    }
+
+    ul {
+        margin-top: 10px;
+        padding-left:20px;
+        color:#cbd5f5;
+    }
+
+    p {
+        color:#d1d5db;
+        line-height:1.8;
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #0f172a;
+        color: white;
+        margin-top: 20px;
+        border-top:2px solid #00bfff;
+        position:relative;
+        z-index:2;
+    }
+
+    .botao{
+        display:inline-block;
+        margin:20px;
+        padding:12px 20px;
+        background: linear-gradient(135deg, #00bfff, #2563eb);
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+    }
+
+    .center{
+        text-align:center;
+        position:relative;
+        z-index:2;
+    }
+
+    /* MODAL */
+    .modal{
+        display:none;
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,0.9);
+        justify-content:center;
+        align-items:center;
+        z-index:1000;
+    }
+
+    .modal img{
+        max-width:90%;
+        max-height:90%;
+        border-radius:10px;
+        border:2px solid #00bfff;
+    }
+
+    .close{
+        position:absolute;
+        top:20px;
+        right:30px;
+        font-size:40px;
+        color:white;
+        cursor:pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+    <h1>Principais Produtos</h1>
+    <p>Soluções inteligentes para ambientes técnicos</p>
+</header>
+
+<div class="center">
+    <a href="index.html" class="botao">Voltar para Página Inicial</a>
+</div>
+
+<section>
+    <div class="container">
+        <div class="image">
+            <img src="img/mesa.png" onclick="abrir(this)">
+        </div>
+        <div class="text">
+            <h2>Mesa Inteligente Multifuncional</h2>
+            <p>
+                Uma mesa moderna para estudantes e profissionais de mecânica e design,
+                unindo organização, tecnologia e ergonomia.
+            </p>
+            <ul>
+                <li>Altura ajustável automaticamente</li>
+                <li>Iluminação LED regulável</li>
+                <li>Carregamento por indução</li>
+                <li>Gavetas automáticas</li>
+                <li>Modo foco</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="image">
+            <img src="img/torqueador.png" onclick="abrir(this)">
+        </div>
+        <div class="text">
+            <h2>Torqueador Elétrico</h2>
+            <p>
+                Ferramenta de alto torque sem esforço físico. Basta configurar e apertar um botão.
+            </p>
+            <ul>
+                <li>Torque automático</li>
+                <li>Zero esforço manual</li>
+                <li>Troca de chaves</li>
+                <li>Alta produtividade</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="image">
+            <img src="img/protetor.png" onclick="abrir(this)">
+        </div>
+        <div class="text">
+            <h2>PAB-11 - Protetor Auricular</h2>
+            <p>
+                Segurança e comunicação em um só produto para o ambiente de oficina.
+            </p>
+            <ul>
+                <li>Proteção contra ruído (NR-15)</li>
+                <li>Bluetooth integrado</li>
+                <li>Modo perigo</li>
+                <li>Botão conversa</li>
+                <li>Bateria de 10h</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="modal" onclick="fechar()">
+    <span class="close">&times;</span>
+    <img id="imgModal">
+</div>
+
+<footer>
+    <p>© 2026 Smart Workshop System - Todos os direitos reservados</p>
+</footer>
+
+<script>
+
+function abrir(img){
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("imgModal").src = img.src;
+}
+
+function fechar(){
+    document.getElementById("modal").style.display = "none";
+}
+
+/* ANIMAÇÃO DE LUZES */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2 + 1,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let p of particles){
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "rgba(0,191,255,0.7)";
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "#00bfff";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>

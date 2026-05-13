@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>História - Smart Workshop System</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #0f172a, #111827, #1f2937);
+        color:white;
+        /* scroll liberado */
+    }
+
+    /* CANVAS ANIMAÇÃO */
+    canvas{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+    }
+
+    header{
+        background: rgba(15,23,42,0.95);
+        text-align:center;
+        padding:40px 20px;
+        border-bottom:2px solid #00bfff;
+        box-shadow:0 0 20px rgba(0,191,255,0.3);
+        position:relative;
+        z-index:2;
+    }
+
+    header h1{
+        font-size:46px;
+        margin-bottom:10px;
+        color:white;
+        text-shadow:0 0 10px rgba(0,191,255,0.5);
+    }
+
+    header p{
+        color:#9bdcff;
+        font-size:20px;
+    }
+
+    section{
+        max-width:1000px;
+        margin:40px auto;
+        background: rgba(17,24,39,0.95);
+        padding:40px;
+        border-radius:18px;
+        border-left:6px solid #00bfff;
+        box-shadow:
+            0 0 20px rgba(0,191,255,0.2),
+            0 0 40px rgba(0,0,0,0.4);
+        position:relative;
+        z-index:2;
+    }
+
+    h2{
+        color:#00bfff;
+        margin-bottom:25px;
+        font-size:34px;
+        text-shadow:0 0 10px rgba(0,191,255,0.3);
+    }
+
+    p{
+        color:#d1d5db;
+        line-height:2;
+        text-align:justify;
+        margin-bottom:25px;
+        font-size:18px;
+    }
+
+    .botao{
+        display:inline-block;
+        margin-top:20px;
+        padding:14px 24px;
+        background: linear-gradient(135deg, #00bfff, #2563eb);
+        color:white;
+        text-decoration:none;
+        border-radius:10px;
+        transition:0.3s;
+        font-weight:bold;
+        box-shadow:0 0 15px rgba(0,191,255,0.4);
+    }
+
+    .botao:hover{
+        transform:translateY(-4px) scale(1.05);
+        box-shadow:0 0 25px rgba(0,191,255,0.7);
+    }
+
+    footer{
+        text-align:center;
+        background:#0f172a;
+        color:#9ca3af;
+        padding:20px;
+        margin-top:40px;
+        border-top:2px solid #00bfff;
+        position:relative;
+        z-index:2;
+    }
+
+    @media(max-width:768px){
+
+        header h1{
+            font-size:34px;
+        }
+
+        h2{
+            font-size:28px;
+        }
+
+        section{
+            margin:20px;
+            padding:25px;
+        }
+
+        p{
+            font-size:16px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- FUNDO ANIMADO -->
+<canvas id="bg"></canvas>
+
+<header>
+    <h1>Smart Workshop System</h1>
+    <p>Nossa História</p>
+</header>
+
+<section>
+
+    <h2>Como Tudo Começou</h2>
+
+    <p>
+        Tudo começou dentro de uma sala simples em abril de 2026, com três alunos
+        inquietos e uma pergunta em comum: por que o trabalho prático ainda é tão
+        limitado por ferramentas desconectadas e ambientes desorganizados?
+    </p>
+
+    <p>
+        Eles não eram apenas estudantes — eram jovens que viviam, na prática,
+        as dificuldades que questionavam. Entre projetos acumulados, prazos apertados
+        e longas horas em oficinas e laboratórios, enfrentavam bancadas improvisadas,
+        equipamentos compartilhados sem padrão, falta de integração entre ferramentas
+        digitais e físicas e, muitas vezes, um cansaço que vinha não do esforço em aprender,
+        mas da desorganização ao redor.
+    </p>
+
+    <p>
+        Com o tempo, começaram a observar algo maior: não era só sobre eles.
+        Era sobre todos os estudantes ao redor. Gente criativa, dedicada,
+        cheia de potencial — mas limitada por espaços que não acompanhavam sua capacidade.
+        Ambientes que ensinavam conteúdo, mas não preparavam para a realidade profissional moderna.
+    </p>
+
+    <p>
+        Entre conversas depois das aulas, anotações em cadernos e testes improvisados,
+        surgiu uma ideia: e se o ambiente de aprendizado fosse inteligente?
+        E se oficinas e laboratórios pudessem se adaptar aos alunos,
+        em vez de exigir que eles se adaptassem às limitações?
+    </p>
+
+    <p>
+        Foi dessa inquietação que nasceu a Smart Workshop System — não apenas como um projeto,
+        mas como uma resposta direta às dificuldades reais vividas por estudantes.
+        Um sistema pensado para organizar, integrar e transformar o espaço de trabalho
+        em um aliado do aprendizado.
+    </p>
+
+    <a href="index.html" class="botao">Voltar para Página Inicial</a>
+
+</section>
+
+<footer>
+    <p>© 2026 Smart Workshop System - Todos os direitos reservados</p>
+</footer>
+
+<script>
+/* ===== ANIMAÇÃO DE LUZES ===== */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i = 0; i < 80; i++){
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let p of particles){
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = "rgba(0,191,255,0.7)";
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "#00bfff";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

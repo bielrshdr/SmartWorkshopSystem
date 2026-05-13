@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contatos - Smart Workshop System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#0a0f1f,#111827,#0f172a);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+header{
+    text-align:center;
+    padding:70px 20px;
+    background:rgba(10,15,31,0.95);
+    border-bottom:2px solid #00bfff;
+    box-shadow:0 0 25px rgba(0,191,255,0.3);
+}
+
+header h1{
+    font-size:55px;
+    color:#00bfff;
+    margin-bottom:10px;
+    text-shadow:0 0 15px rgba(0,191,255,0.5);
+}
+
+header p{
+    font-size:22px;
+    color:#cbd5e1;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+.contato-box{
+    background:rgba(17,24,39,0.85);
+    border:1px solid #00bfff;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 0 25px rgba(0,191,255,0.2);
+}
+
+.contato-box h2{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:40px;
+    color:#00bfff;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    width:280px;
+    background:#111827;
+    border:1px solid #00bfff;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(0,191,255,0.2);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(0,191,255,0.5);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+    color:#00bfff;
+}
+
+.card p{
+    font-size:16px;
+    line-height:1.8;
+    color:#d1d5db;
+}
+
+/* DROPDOWN */
+.whats-area{
+    margin-top:50px;
+    text-align:center;
+}
+
+.whats-area h2{
+    color:#00ffcc;
+    margin-bottom:25px;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #111827;
+    min-width: 220px;
+    border:1px solid #00bfff;
+    border-radius:10px;
+    z-index: 1;
+    box-shadow:0 0 15px rgba(0,191,255,0.3);
+}
+
+.dropdown-content button {
+    width:100%;
+    padding:12px;
+    border:none;
+    background:none;
+    color:white;
+    cursor:pointer;
+    text-align:left;
+}
+
+.dropdown-content button:hover {
+    background:#00bfff;
+    color:black;
+}
+
+.dropdown:hover .dropdown-content {
+    display:block;
+}
+
+/* BOTÕES */
+.btn{
+    padding:16px 22px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#00ffcc,#00bfff);
+    color:black;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* 🔥 BOTÃO VOLTAR AO INÍCIO */
+/* 🔥 BOTÃO VOLTAR AO INÍCIO (MESMO ESTILO DOS OUTROS) */
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:16px 22px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(135deg,#00ffcc,#00bfff);
+    color:black;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:scale(1.05);
+}
+
+footer{
+    margin-top:60px;
+    text-align:center;
+    padding:20px;
+    background:#0a0f1f;
+    border-top:2px solid #00bfff;
+    color:#9ca3af;
+}
+
+@media(max-width:768px){
+    header h1{font-size:38px;}
+    .cards{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+    <h1>📞 Contatos</h1>
+    <p>Fale com a Smart Workshop System</p>
+
+    <!-- 🔥 BOTÃO VOLTAR -->
+    <a href="index.html" class="back-btn">⬅ Voltar ao Início</a>
+</header>
+
+<div class="container">
+
+<div class="contato-box">
+
+<h2>Informações</h2>
+
+<div class="cards">
+
+<div class="card">
+    <h3>📧 E-mail</h3>
+    <p>smartworkshopsystem@gmail.com</p>
+</div>
+
+<div class="card">
+    <h3>📍 Localização</h3>
+    <p>São Bernardo do Campo - SP</p>
+</div>
+
+</div>
+
+<!-- WHATSAPP -->
+<div class="whats-area">
+<h2>Escolha o atendimento WhatsApp</h2>
+
+<div class="dropdown">
+<button class="btn">📲 Abrir WhatsApp</button>
+
+<div class="dropdown-content">
+<button onclick="abrirWhats('suporte')">🛠 Suporte</button>
+<button onclick="abrirWhats('comercial')">💰 Comercial</button>
+<button onclick="abrirWhats('tecnico')">⚙ Técnico</button>
+</div>
+
+</div>
+</div>
+
+<!-- EMAIL -->
+<div class="whats-area">
+<h2>Escolha o Email para Contato (Gmail)</h2>
+
+<div class="dropdown">
+<button class="btn">📧 Abrir Email</button>
+
+<div class="dropdown-content">
+<button onclick="enviarEmail('suporte')">🛠 Suporte (Bianca)</button>
+<button onclick="enviarEmail('comercial')">💰 Comercial (Beatriz)</button>
+<button onclick="enviarEmail('tecnico')">⚙ Técnico (Gabriel)</button>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Smart Workshop System</p>
+</footer>
+
+<script>
+
+function abrirWhats(tipo){
+
+let numero = "";
+let texto = "";
+
+if(tipo === "suporte"){
+    numero = "5511960870185";
+    texto = "Olá, preciso de suporte técnico.";
+}
+
+if(tipo === "comercial"){
+    numero = "5511981485898";
+    texto = "Olá, gostaria de falar com o setor comercial.";
+}
+
+if(tipo === "tecnico"){
+    numero = "5511971628989";
+    texto = "Olá, preciso de ajuda técnica.";
+}
+
+window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank");
+}
+
+function enviarEmail(tipo){
+
+let email = "smartworkshopsystem@gmail.com";
+let assunto = "";
+let corpo = "";
+
+if(tipo === "suporte"){
+    email = "biancacontatosws@gmail.com";
+    assunto = "Suporte Técnico - Smart Workshop";
+    corpo = "Olá Bianca, preciso de suporte técnico.";
+}
+
+if(tipo === "comercial"){
+    email = "beatrizcontatosws@gmail.com";
+    assunto = "Contato Comercial - Smart Workshop";
+    corpo = "Olá Beatriz, gostaria de falar com o setor comercial.";
+}
+
+if(tipo === "tecnico"){
+    email = "gabrielcontatosws@gmail.com";
+    assunto = "Suporte Técnico - Smart Workshop";
+    corpo = "Olá, preciso de ajuda técnica.";
+}
+
+window.open(
+`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`,
+"_blank"
+);
+}
+
+/* ANIMAÇÃO */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<90;i++){
+particles.push({
+x: Math.random()*canvas.width,
+y: Math.random()*canvas.height,
+r: Math.random()*2 + 1,
+dx:(Math.random()-0.5)*0.6,
+dy:(Math.random()-0.5)*0.6
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let p of particles){
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fillStyle = "rgba(0,191,255,0.7)";
+ctx.shadowBlur = 15;
+ctx.shadowColor = "#00bfff";
+
+ctx.fill();
+
+p.x += p.dx;
+p.y += p.dy;
+
+if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+}
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
